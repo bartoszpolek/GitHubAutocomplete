@@ -1,0 +1,34 @@
+# Android Studio / IntelliJ IDEA
+/.idea/
+*.iml
+
+# Gradle and build outputs
+.gradle/
+/build/
+**/build/
+/.kotlin/
+
+# Local Android SDK configuration and native build intermediates
+/local.properties
+/captures/
+/.externalNativeBuild/
+/.cxx/
+
+# Local signing material and developer secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+keystore.properties
+secrets.properties
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
