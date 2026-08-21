@@ -5,8 +5,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class GitHubSearchResponseDto<T>(
-    @SerialName("incomplete_results")
-    val isIncomplete: Boolean,
     val items: List<T>,
 )
 

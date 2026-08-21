@@ -109,15 +109,6 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `partial GitHub response remains marked as incomplete`() = runTest(testDispatcher) {
-        givenUsersResponse(isIncomplete = true)
-
-        val result = repository.searchUsers("octocat").requireSuccess()
-
-        assertTrue(result.isIncomplete)
-    }
-
-    @Test
     fun `successful response without a body returns unexpected error`() = runTest(testDispatcher) {
         givenUsersResponseWithoutBody()
 
@@ -203,11 +194,9 @@ class RemoteGitHubSearchRepositoryTest {
 
     private fun givenUsersResponse(
         items: List<GitHubUserDto> = emptyList(),
-        isIncomplete: Boolean = false,
     ) {
         coEvery { api.searchUsers(any(), any(), any()) } returns Response.success(
             GitHubSearchResponseDto(
-                isIncomplete = isIncomplete,
                 items = items,
             ),
         )
@@ -218,7 +207,6 @@ class RemoteGitHubSearchRepositoryTest {
     ) {
         coEvery { api.searchRepositories(any(), any(), any()) } returns Response.success(
             GitHubSearchResponseDto(
-                isIncomplete = false,
                 items = items,
             ),
         )
@@ -233,7 +221,7 @@ class RemoteGitHubSearchRepositoryTest {
 
     private fun givenUsersResponseWithoutBody() {
         coEvery { api.searchUsers(any(), any(), any()) } returns
-            Response.success<GitHubSearchResponseDto<GitHubUserDto>>(null)
+            Response.success(null)
     }
 
     private fun octocatUserDto() = GitHubUserDto(

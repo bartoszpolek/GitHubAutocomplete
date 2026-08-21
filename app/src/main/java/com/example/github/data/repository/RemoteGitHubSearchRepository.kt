@@ -59,7 +59,6 @@ class RemoteGitHubSearchRepository @Inject constructor(
                 items = withContext(defaultDispatcher) {
                     body.items.map(transform)
                 },
-                isIncomplete = body.isIncomplete,
             )
         } catch (cancellation: CancellationException) {
             throw cancellation
