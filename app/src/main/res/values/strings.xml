@@ -1,3 +1,30 @@
 <resources>
-    <string name="app_name">GitHub</string>
+    <string name="app_name">GitHub Search</string>
+    <string name="search_title">Search GitHub</string>
+    <string name="search_field_label">Search</string>
+    <string name="search_field_placeholder">Type a user or repository name</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_idle_message">Enter at least 3 characters to search.</string>
+    <plurals name="search_too_short_message">
+        <item quantity="one">Enter %d more character to search.</item>
+        <item quantity="other">Enter %d more characters to search.</item>
+    </plurals>
+    <string name="search_waiting_message">Waiting for you to finish typing…</string>
+    <string name="search_loading_message">Searching GitHub…</string>
+    <plurals name="search_results_count">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <string name="search_empty_title">No results</string>
+    <string name="search_empty_message">Try a different user or repository name.</string>
+    <string name="search_retry">Try again</string>
+    <string name="search_error_network">Check your internet connection and try again.</string>
+    <string name="search_error_rate_limited">GitHub’s request limit has been reached. Try again later.</string>
+    <string name="search_error_invalid_query">This search could not be processed. Try a different query.</string>
+    <string name="search_error_service_unavailable">GitHub is temporarily unavailable. Try again shortly.</string>
+    <string name="search_error_unexpected">Something went wrong. Try again.</string>
+    <string name="search_result_user">User</string>
+    <string name="search_result_organization">Organization</string>
+    <string name="search_result_account">Account</string>
+    <string name="search_result_repository">Repository</string>
 </resources>

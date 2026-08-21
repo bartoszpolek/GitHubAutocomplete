@@ -1,4 +1,4 @@
-package com.example.github.presentation.search
+package com.example.github.presentation
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -123,6 +123,6 @@ class GitHubSearchViewModel @Inject constructor(
 
     private companion object {
         const val MIN_QUERY_LENGTH = 3
-        const val SEARCH_DEBOUNCE_MILLIS = 300L
+        const val SEARCH_DEBOUNCE_MILLIS = 500L
     }
 }

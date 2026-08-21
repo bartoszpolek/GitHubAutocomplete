@@ -1,4 +1,4 @@
-package com.example.github.presentation.search
+package com.example.github.presentation
 
 sealed interface SearchIntent {
     data class QueryChanged(

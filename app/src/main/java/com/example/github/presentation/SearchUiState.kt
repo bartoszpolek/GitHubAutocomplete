@@ -1,4 +1,4 @@
-package com.example.github.presentation.search
+package com.example.github.presentation
 
 import com.example.github.domain.model.GitHubSearchError
 import com.example.github.domain.model.GitHubSearchItem

@@ -1,4 +1,4 @@
-package com.example.github.presentation.search
+package com.example.github.presentation
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.ReceiveTurbine
@@ -23,6 +23,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class GitHubSearchViewModelTest {
@@ -65,11 +66,11 @@ class GitHubSearchViewModelTest {
             viewModel.onIntent(SearchIntent.QueryChanged("  octocat  "))
             assertEquals(SearchStatus.Waiting, awaitItem().status)
 
-            advanceTimeBy(299)
+            advanceTimeBy(499.milliseconds)
             runCurrent()
             coVerify(exactly = 0) { searchGitHub(any()) }
 
-            advanceTimeBy(1)
+            advanceTimeBy(1.milliseconds)
             runCurrent()
             assertEquals(SearchStatus.Loading, awaitItem().status)
 
@@ -92,13 +93,13 @@ class GitHubSearchViewModelTest {
             awaitItem()
             viewModel.onIntent(SearchIntent.QueryChanged("abc"))
             assertEquals(SearchStatus.Waiting, awaitItem().status)
-            advanceTimeBy(300)
+            advanceTimeBy(500.milliseconds)
             runCurrent()
             assertEquals(SearchStatus.Loading, awaitItem().status)
 
             viewModel.onIntent(SearchIntent.QueryChanged("abcd"))
             assertEquals(SearchStatus.Waiting, awaitItem().status)
-            advanceTimeBy(300)
+            advanceTimeBy(500.milliseconds)
             runCurrent()
             assertEquals(SearchStatus.Loading, awaitItem().status)
 
@@ -121,7 +122,7 @@ class GitHubSearchViewModelTest {
             awaitItem()
             viewModel.onIntent(SearchIntent.QueryChanged("octocat"))
             awaitStatus<SearchStatus.Waiting>()
-            advanceTimeBy(300)
+            advanceTimeBy(500.milliseconds)
             runCurrent()
             awaitStatus<SearchStatus.Results>()
 
@@ -139,7 +140,7 @@ class GitHubSearchViewModelTest {
             awaitItem()
             viewModel.onIntent(SearchIntent.QueryChanged("missing"))
             awaitStatus<SearchStatus.Waiting>()
-            advanceTimeBy(300)
+            advanceTimeBy(500.milliseconds)
             runCurrent()
 
             awaitStatus<SearchStatus.Empty>()
@@ -157,7 +158,7 @@ class GitHubSearchViewModelTest {
             awaitItem()
             viewModel.onIntent(SearchIntent.QueryChanged("octocat"))
             awaitStatus<SearchStatus.Waiting>()
-            advanceTimeBy(300)
+            advanceTimeBy(500.milliseconds)
             runCurrent()
             assertEquals(
                 GitHubSearchError.NetworkUnavailable,
