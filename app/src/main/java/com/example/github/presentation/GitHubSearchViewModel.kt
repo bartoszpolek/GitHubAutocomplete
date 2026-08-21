@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 internal const val SEARCH_QUERY_KEY = "search_query"
 
@@ -87,7 +88,7 @@ class GitHubSearchViewModel @Inject constructor(
         )
         searchJob = viewModelScope.launch {
             if (withDebounce) {
-                delay(SEARCH_DEBOUNCE_MILLIS)
+                delay(SEARCH_DEBOUNCE)
                 updateStatus(query, SearchStatus.Loading)
             }
 
@@ -123,6 +124,6 @@ class GitHubSearchViewModel @Inject constructor(
 
     private companion object {
         const val MIN_QUERY_LENGTH = 3
-        const val SEARCH_DEBOUNCE_MILLIS = 500L
+        val SEARCH_DEBOUNCE = 500.milliseconds
     }
 }

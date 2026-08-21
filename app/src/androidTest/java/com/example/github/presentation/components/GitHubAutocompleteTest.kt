@@ -20,7 +20,6 @@ import com.example.github.domain.model.GitHubRepository
 import com.example.github.domain.model.GitHubSearchError
 import com.example.github.domain.model.GitHubSearchItem
 import com.example.github.domain.model.GitHubUser
-import com.example.github.presentation.SearchIntent
 import com.example.github.presentation.SearchStatus
 import com.example.github.presentation.SearchUiState
 import com.example.github.ui.theme.GitHubTheme
@@ -43,13 +42,9 @@ class GitHubAutocompleteTest {
             GitHubTheme {
                 GitHubAutocomplete(
                     state = state,
-                    onIntent = { intent ->
-                        state = when (intent) {
-                            is SearchIntent.QueryChanged -> state.copy(query = intent.value)
-                            SearchIntent.ClearClicked -> SearchUiState()
-                            SearchIntent.RetryClicked -> state
-                        }
-                    },
+                    onQueryChange = { state = state.copy(query = it) },
+                    onClear = { state = SearchUiState() },
+                    onRetry = {},
                     onResultClick = {},
                 )
             }
@@ -91,7 +86,9 @@ class GitHubAutocompleteTest {
                         query = "compose",
                         status = SearchStatus.Results(listOf(user, repository)),
                     ),
-                    onIntent = {},
+                    onQueryChange = {},
+                    onClear = {},
+                    onRetry = {},
                     onResultClick = { selectedItem = it },
                 )
             }
@@ -123,9 +120,9 @@ class GitHubAutocompleteTest {
                         query = "android",
                         status = SearchStatus.Error(GitHubSearchError.NetworkUnavailable),
                     ),
-                    onIntent = { intent ->
-                        if (intent == SearchIntent.RetryClicked) retryCount++
-                    },
+                    onQueryChange = {},
+                    onClear = {},
+                    onRetry = { retryCount++ },
                     onResultClick = {},
                 )
             }

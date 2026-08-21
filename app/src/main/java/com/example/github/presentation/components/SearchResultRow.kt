@@ -70,7 +70,6 @@ fun SearchResultRow(
             .heightIn(min = 72.dp),
         shape = RectangleShape,
         color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 0.dp,
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),

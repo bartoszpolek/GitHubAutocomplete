@@ -3,23 +3,18 @@ package com.example.github.data.repository
 import com.example.github.data.remote.GitHubApi
 import com.example.github.data.remote.GitHubSearchResponseDto
 import com.example.github.data.remote.toDomain
-import com.example.github.di.DefaultDispatcher
 import com.example.github.domain.model.GitHubRepository
 import com.example.github.domain.model.GitHubSearchError
 import com.example.github.domain.model.GitHubSearchResult
 import com.example.github.domain.model.GitHubUser
 import com.example.github.domain.repository.GitHubSearchRepository
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 import retrofit2.Response
 import java.io.IOException
 import javax.inject.Inject
 
 class RemoteGitHubSearchRepository @Inject constructor(
     private val api: GitHubApi,
-    @param:DefaultDispatcher
-    private val defaultDispatcher: CoroutineDispatcher,
 ) : GitHubSearchRepository {
     override suspend fun searchUsers(query: String): GitHubSearchResult<GitHubUser> = executeSearch(
         request = {
@@ -55,10 +50,7 @@ class RemoteGitHubSearchRepository @Inject constructor(
                 ?: return GitHubSearchResult.Failure(GitHubSearchError.Unexpected)
 
             GitHubSearchResult.Success(
-                // Keep mapping off the main thread if the result limit or mapper complexity grows.
-                items = withContext(defaultDispatcher) {
-                    body.items.map(transform)
-                },
+                items = body.items.map(transform),
             )
         } catch (cancellation: CancellationException) {
             throw cancellation

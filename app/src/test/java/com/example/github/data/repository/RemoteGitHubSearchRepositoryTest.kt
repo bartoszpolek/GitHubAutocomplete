@@ -13,9 +13,6 @@ import com.example.github.domain.model.GitHubUser
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.TestDispatcher
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
@@ -25,23 +22,19 @@ import org.junit.Test
 import retrofit2.Response
 import java.io.IOException
 
-@OptIn(ExperimentalCoroutinesApi::class)
 class RemoteGitHubSearchRepositoryTest {
     private val api = mockk<GitHubApi>()
-    private lateinit var testDispatcher: TestDispatcher
     private lateinit var repository: RemoteGitHubSearchRepository
 
     @Before
     fun setUp() {
-        testDispatcher = StandardTestDispatcher()
         repository = RemoteGitHubSearchRepository(
             api = api,
-            defaultDispatcher = testDispatcher,
         )
     }
 
     @Test
-    fun `user search sends a login-qualified query`() = runTest(testDispatcher) {
+    fun `user search sends a login-qualified query`() = runTest {
         givenUsersResponse()
 
         repository.searchUsers("octocat")
@@ -56,7 +49,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `user search maps API users to domain models`() = runTest(testDispatcher) {
+    fun `user search maps API users to domain models`() = runTest {
         givenUsersResponse(items = listOf(octocatUserDto()))
 
         val result = repository.searchUsers("octocat").requireSuccess()
@@ -74,7 +67,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `repository search sends a name-qualified query`() = runTest(testDispatcher) {
+    fun `repository search sends a name-qualified query`() = runTest {
         givenRepositoriesResponse()
 
         repository.searchRepositories("kotlin")
@@ -89,7 +82,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `repository search maps API repositories to domain models`() = runTest(testDispatcher) {
+    fun `repository search maps API repositories to domain models`() = runTest {
         givenRepositoriesResponse(items = listOf(helloWorldRepositoryDto()))
 
         val result = repository.searchRepositories("hello").requireSuccess()
@@ -109,7 +102,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `successful response without a body returns unexpected error`() = runTest(testDispatcher) {
+    fun `successful response without a body returns unexpected error`() = runTest {
         givenUsersResponseWithoutBody()
 
         val result = repository.searchUsers("octocat")
@@ -121,7 +114,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `network failure returns network unavailable error`() = runTest(testDispatcher) {
+    fun `network failure returns network unavailable error`() = runTest {
         coEvery { api.searchUsers(any(), any(), any()) } throws IOException()
 
         val result = repository.searchUsers("octocat")
@@ -133,7 +126,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `non-network exception returns unexpected error`() = runTest(testDispatcher) {
+    fun `non-network exception returns unexpected error`() = runTest {
         coEvery { api.searchRepositories(any(), any(), any()) } throws IllegalStateException()
 
         val result = repository.searchRepositories("kotlin")
@@ -145,7 +138,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `HTTP 422 response returns invalid query error`() = runTest(testDispatcher) {
+    fun `HTTP 422 response returns invalid query error`() = runTest {
         givenUsersError(statusCode = 422)
 
         val result = repository.searchUsers("invalid query")
@@ -157,7 +150,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `HTTP 503 response returns service unavailable error`() = runTest(testDispatcher) {
+    fun `HTTP 503 response returns service unavailable error`() = runTest {
         givenUsersError(statusCode = 503)
 
         val result = repository.searchUsers("octocat")
@@ -169,7 +162,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `HTTP 429 response returns rate limited error`() = runTest(testDispatcher) {
+    fun `HTTP 429 response returns rate limited error`() = runTest {
         givenUsersError(statusCode = 429)
 
         val result = repository.searchUsers("octocat")
@@ -181,7 +174,7 @@ class RemoteGitHubSearchRepositoryTest {
     }
 
     @Test
-    fun `HTTP 403 response returns rate limited error`() = runTest(testDispatcher) {
+    fun `HTTP 403 response returns rate limited error`() = runTest {
         givenUsersError(statusCode = 403)
 
         val result = repository.searchUsers("octocat")

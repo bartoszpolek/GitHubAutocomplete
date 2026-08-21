@@ -32,3 +32,7 @@ secrets.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local task and implementation planning files
+/task.txt
+/docs/plans/

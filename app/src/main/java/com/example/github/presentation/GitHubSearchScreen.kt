@@ -54,7 +54,9 @@ fun GitHubSearchScreen(
                 Spacer(Modifier.height(20.dp))
                 GitHubAutocomplete(
                     state = state,
-                    onIntent = onIntent,
+                    onQueryChange = { onIntent(SearchIntent.QueryChanged(it)) },
+                    onClear = { onIntent(SearchIntent.ClearClicked) },
+                    onRetry = { onIntent(SearchIntent.RetryClicked) },
                     onResultClick = onResultClick,
                     modifier = Modifier.weight(1f),
                 )

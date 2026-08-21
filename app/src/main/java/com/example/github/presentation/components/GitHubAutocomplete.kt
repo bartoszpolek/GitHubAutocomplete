@@ -47,7 +47,6 @@ import androidx.compose.ui.unit.dp
 import com.example.github.R
 import com.example.github.domain.model.GitHubSearchError
 import com.example.github.domain.model.GitHubSearchItem
-import com.example.github.presentation.SearchIntent
 import com.example.github.presentation.SearchStatus
 import com.example.github.presentation.SearchUiState
 
@@ -57,7 +56,9 @@ internal const val RETRY_SEARCH_TAG = "retry_search"
 @Composable
 fun GitHubAutocomplete(
     state: SearchUiState,
-    onIntent: (SearchIntent) -> Unit,
+    onQueryChange: (String) -> Unit,
+    onClear: () -> Unit,
+    onRetry: () -> Unit,
     onResultClick: (GitHubSearchItem) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -77,15 +78,15 @@ fun GitHubAutocomplete(
     ) {
         SearchField(
             query = state.query,
-            onQueryChanged = { onIntent(SearchIntent.QueryChanged(it)) },
-            onClear = { onIntent(SearchIntent.ClearClicked) },
+            onQueryChanged = onQueryChange,
+            onClear = onClear,
             onFocusChanged = { isSearchFocused = it },
             focusManager = focusManager,
         )
         Spacer(Modifier.height(12.dp))
         SearchStatusContent(
             status = state.status,
-            onRetry = { onIntent(SearchIntent.RetryClicked) },
+            onRetry = onRetry,
             onResultClick = {
                 focusManager.clearFocus()
                 onResultClick(it)
